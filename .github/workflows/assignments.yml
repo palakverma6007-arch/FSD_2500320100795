@@ -1,0 +1,36 @@
+name: FSD assignments tests
+on:
+  push:
+    paths:
+      - Assignment/**
+      - .github/workflows/assignments.yml
+  pull_request:
+    paths:
+      - Assignment/**
+permissions:
+  contents: read
+jobs:
+  assignments-1-to-4:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Assignment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+  assignment-5:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Assignment/Assignment-5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
