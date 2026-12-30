@@ -1,6 +1,6 @@
 # Node.js Lab Experiments
 
-This repository contains the eight Node.js / backend lab experiments.
+This repository contains Node.js / backend lab experiments 1–10.
 
 ## Requirements
 - Node.js and npm
@@ -43,6 +43,14 @@ load("Experiment-8/student-crud.js")
 ```
 
 The exact path passed to `load()` depends on the directory from which `mongosh` is started. You can also paste each file's commands directly into `mongosh`.
+
+## Experiment 9 — Student REST API
+
+See [Experiment 9](Experiment-9/README.md) for setup, API requests and tests. It has its own dependency manifest and MongoDB configuration.
+
+## Experiment 10 — GitHub publication
+
+See [Experiment 10](Experiment-10/README.md) for the project structure and GitHub publication workflow.
 
 ## GitHub upload
 ```bash
