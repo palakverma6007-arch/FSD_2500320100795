@@ -1,0 +1,20 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const request = require("supertest");
+const { createServer } = require("./Assignment-3");
+test("Plain text, HTML, JSON, custom headers, and unmatched route", async () => {
+  const api = request(createServer());
+  const root = await api.get("/").expect(200);
+  assert.match(root.headers["content-type"], /^text\/plain/);
+  assert.match(root.text, /Welcome/);
+  const about = await api.get("/about").expect(200);
+  assert.match(about.headers["content-type"], /^text\/html/);
+  assert.equal(about.headers["x-assignment"], "3");
+  assert.match(about.headers["cache-control"], /max-age=60/);
+  const info = await api.get("/info").expect(200);
+  assert.equal(info.body.request.method, "GET");
+  assert.equal(info.body.request.path, "/info");
+  assert.match(info.headers["content-type"], /^application\/json/);
+  await api.get("/missing").expect(404);
+  await api.post("/about").expect(404);
+});
